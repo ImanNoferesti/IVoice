@@ -1,0 +1,42 @@
+# Python environments and cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*credentials*.json
+
+# Generated Unity data (the nested Unity project has its own rules)
+/IVoice/bin/
+/IVoice/lib/
+/IVoice/lib64
+/IVoice/pyvenv.cfg
+/IVoice/UIElementsSchema/
+/IVoice/.vscode/
+/IVoice/AudioOutput/
+/IVoice/Assets/Scripts/JSON/
+/IVoice/Assets/Scripts/JSON.meta
+/IVoice/Assets/Calibration Files/*
+!/IVoice/Assets/Calibration Files/.gitkeep
+/IVoice/Assets/Logs/*
+!/IVoice/Assets/Logs/.gitkeep
+/IVoice/Assets/TrainingJSON/*
+!/IVoice/Assets/TrainingJSON/.gitkeep
+/IVoice/Assets/AudioInput/*
+!/IVoice/Assets/AudioInput/.gitkeep
+/IVoice/Assets/AudioOutput/*
+!/IVoice/Assets/AudioOutput/.gitkeep
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+*.log

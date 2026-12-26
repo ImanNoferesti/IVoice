@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use IVoice, please cite the associated HRI 2026 paper."
+title: "IVoice"
+type: software
+authors:
+  - family-names: Noferesti
+    given-names: Iman
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "IVoice: An Open-Source Real-Time Closed-Loop Voice Monitoring and Feedback Testbed for Cognitively Assistive Robots in Therapy"
+  authors:
+    - family-names: Noferesti
+      given-names: Iman
+    - family-names: Singh
+      given-names: Rahul
+  collection-title: "Proceedings of the 2026 ACM/IEEE International Conference on Human-Robot Interaction"
+  year: 2026
+  start: 1303
+  end: 1307
+  doi: 10.1145/3757279.3788809

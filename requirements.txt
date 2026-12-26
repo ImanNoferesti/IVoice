@@ -1,0 +1,10 @@
+# Original dependency set; version combinations must be validated for the local platform.
+numpy
+torch
+torchaudio
+torchcodec
+soundfile
+pandas
+pysptk
+pydub
+praat-parselmouth

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30535c33c20a3ff2c84eaf1baa97e938, type: 3}
+  m_Name: QualityThresholds
+  m_EditorClassIdentifier: 
+  sustainedCPP:
+    direction: 0
+    red: 11
+    green: 15
+    hysteresisFrac: 0.1
+  sustainedHNR:
+    direction: 0
+    red: 10
+    green: 15
+    hysteresisFrac: 0.1
+  sustainedJitterPct:
+    direction: 1
+    red: 2
+    green: 1
+    hysteresisFrac: 0.1
+  sustainedShimmerPct:
+    direction: 1
+    red: 6
+    green: 3.5
+    hysteresisFrac: 0.1
+  voicedCPP:
+    direction: 0
+    red: 6.5
+    green: 9
+    hysteresisFrac: 0.1
+  voicedHNR:
+    direction: 0
+    red: 10
+    green: 15
+    hysteresisFrac: 0.1
+  voicedJitterPct:
+    direction: 1
+    red: 3
+    green: 1.5
+    hysteresisFrac: 0.1
+  voicedShimmerPct:
+    direction: 1
+    red: 8
+    green: 5
+    hysteresisFrac: 0.1
+  timePct01:
+    direction: 0
+    red: 0.6
+    green: 1
+    hysteresisFrac: 0.1
