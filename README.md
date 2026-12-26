@@ -11,7 +11,7 @@ IVoice is a research testbed for investigating how real-time vocal analysis and 
 
 The system was developed at the University of Iowa and presented at the 2026 ACM/IEEE International Conference on Human-Robot Interaction (HRI).
 
-![IVoice interface showing loudness and pitch trackers with below-target, target, and above-target feedback](media/IVoice-preview.png)
+![IVoice interface showing loudness and pitch trackers with feedback](media/IVoice-interface.png)
 
 **[Watch the demonstration](media/IVoice-Demo.mp4)** · **[User guide](docs/user-guide.md)** · **[Technical guide](docs/technical-guide.md)** · **[Paper](https://doi.org/10.1145/3757279.3788809)**
 
