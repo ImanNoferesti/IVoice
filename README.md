@@ -13,7 +13,7 @@ The system was developed at the University of Iowa and presented at the 2026 ACM
 
 ![IVoice interface showing loudness and pitch trackers with feedback](media/IVoice-interface.png)
 
-**[Watch the demonstration](media/IVoice-Demo.mp4)** · **[User guide](docs/user-guide.md)** · **[Technical guide](docs/technical-guide.md)** · **[Paper](https://doi.org/10.1145/3757279.3788809)**
+**[Watch the UI demonstration](media/IVoice-Demo.mp4)** · **[User guide](docs/user-guide.md)** · **[Technical guide](docs/technical-guide.md)** · **[Paper](https://doi.org/10.1145/3757279.3788809)**
 
 ## Capabilities
 
@@ -100,7 +100,7 @@ LICENSE
 
 ## Research use and limitations
 
-IVoice is research software, not a validated diagnostic or clinical decision-making tool. Loudness estimates are relative digital signal measurements, not calibrated sound-pressure levels. The source is provided for research and extension; verify the timing, calibration, and logging behavior before collecting research data. See [known limitations](docs/known-limitations.md). Recordings and session logs can contain sensitive information; keep them local and follow your approved data-management protocol.
+IVoice is research software, not a validated diagnostic or clinical decision-making tool. Loudness estimates are relative digital signal measurements, not calibrated sound-pressure levels. The source is provided for research and extension; verify the timing, calibration, and logging behavior before collecting research data. Recordings and session logs can contain sensitive information; keep them local and follow your approved data-management protocol.
 
 ## Citation
 

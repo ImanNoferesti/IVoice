@@ -1,6 +1,6 @@
 # IVoice technical guide
 
-[Return to README](../README.md) | [User guide](user-guide.md) | [Known limitations](known-limitations.md)
+[Return to README](../README.md) | [User guide](user-guide.md)
 
 ## 1. Architecture and execution
 
