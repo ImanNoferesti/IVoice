@@ -82,7 +82,8 @@ F0_MIN = 75.0
 F0_MAX = 500.0
 
 LOUDNESS_OFFSET_DB = 100.0
-SUSTAINED_DB_THRESHOLD = bg_threshold + 5.0
+THRESHOLD_DB_OFFSET = 3.0
+SUSTAINED_DB_THRESHOLD = bg_threshold + THRESHOLD_DB_OFFSET
 
 # --------- Silero VAD (optional) ---------
 silero_ready = False
@@ -266,7 +267,7 @@ try:
 
         # ----- Gate this hop (energy every hop; Silero every VAD_STRIDE) -----
         if mode_id == 0:  # voiced
-            energy_ok = simple_rms_db(mono) > (bg_threshold + 5.0)
+            energy_ok = simple_rms_db(mono) > (bg_threshold + THRESHOLD_DB_OFFSET)
             if silero_ready and (hop_idx % VAD_STRIDE == 0) and vad_ring.size >= HOP_SAMP * 3:
                 wav_t = torch.from_numpy(vad_ring)
                 with torch.no_grad():

@@ -49,7 +49,7 @@ Unity manages microphone capture, session settings, visualization, feedback, and
 
 ## Getting started
 
-The original documentation reports testing on Ubuntu 22.04 LTS with Unity 6000.0.58f2 and Python 3.12. Other platforms have not been verified for this package.
+The system was tested on Ubuntu 22.04 LTS with Unity 6000.0.58f2 and Python 3.12. Other platforms have not been verified for this package.
 
 1. Clone this repository or extract the source archive.
 2. Install Unity Editor **6000.0.58f2** through Unity Hub.
@@ -119,9 +119,7 @@ Iman Noferesti and Rahul Singh. 2026. IVoice: An Open-Source Real-Time Closed-Lo
 }
 ```
 
-## License and contact
-
-The original project includes an [MIT license](LICENSE). Third-party dependencies and assets retain their respective license terms; see [third-party materials](docs/third-party.md).
+## Contact
 
 **Iman Noferesti** · University of Iowa · [imannoferesti.com](https://imannoferesti.com)
 
