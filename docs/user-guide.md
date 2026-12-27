@@ -1,6 +1,6 @@
 # IVoice user guide
 
-This guide describes the supplied Unity editor workflow, from installation to session export. IVoice is intended for research use. Do not interpret its feedback as a diagnosis or treatment recommendation.
+This guide describes the Unity editor workflow, from installation to session export. IVoice is intended for research use. Do not interpret its feedback as a diagnosis or treatment recommendation.
 
 [Return to README](../README.md) | [Technical guide](technical-guide.md)
 
@@ -8,12 +8,10 @@ This guide describes the supplied Unity editor workflow, from installation to se
 
 ### Requirements
 
-- Ubuntu 22.04 LTS (the platform reported as tested in the original documentation).
+- Ubuntu 22.04 LTS (the tested platform).
 - Unity Editor 6000.0.58f2, installed using Unity Hub.
 - Python 3.12, a working microphone, and headphones or speakers for audio feedback.
 - Internet access on first use if Unity packages or the Silero VAD model are not already cached.
-
-The source requests audio at 16 kHz; microphone input may be converted to mono and resampled as needed. No specific minimum performance or latency is guaranteed. Windows and macOS have not been validated.
 
 ### Set up Python
 
@@ -28,7 +26,7 @@ python -m pip check
 which python
 ```
 
-If needed on Ubuntu, install FFmpeg using `sudo apt install ffmpeg`. If the Python dependency installation fails, check compatibility among the installed PyTorch, TorchAudio and TorchCodec versions and the host platform. The original documentation does not specify exact dependency versions. Building pysptk may require a compiler and Python development headers.
+If needed on Ubuntu, install FFmpeg using `sudo apt install ffmpeg`. If the Python dependency installation fails, check compatibility among the installed PyTorch, TorchAudio and TorchCodec versions and the host platform. 
 
 Test imports in the same environment:
 
@@ -83,7 +81,7 @@ Use study-specific goals selected by the researcher or appropriate professional.
 
 ## 4. Run the session
 
-Select **Record** to begin and select the recording control again to stop. The controller also supports holding the Space key to record and releasing it to stop (when the Unity Game view has keyboard focus).
+Select **Record** to begin and select the recording control again to stop. 
 
 While recording, the microphone stream is analyzed in Python and the returned estimates update the feedback panels.
 
@@ -95,7 +93,7 @@ While recording, the microphone stream is analyzed in Python and the returned es
 | Time-in-target | Accumulated estimated voiced time within target bands. |
 | Audio cues | Feedback triggered by goal deviations or praise logic, subject to the alert timing configuration. |
 
-In running-speech mode, an alert can temporarily pause analysis. Use the resume control or press **R** to resume. The microphone can continue recording while the stream is paused. Stop the session explicitly when finished. Recording clips are non-looping and the supplied scene uses 60- or 120-second capacities depending on the analyzer; stop before reaching that limit.
+In running-speech mode, an alert can temporarily pause analysis. Use the resume control to resume. Stop the session explicitly when finished. Recording clips are non-looping and the supplied scene uses 60- or 120-second capacities depending on the analyzer; stop before reaching that limit.
 
 ## 5. Locate and manage the outputs
 
@@ -113,8 +111,6 @@ All generated files are local to the Unity project.
 | `Assets/AudioInput/temp_recording.wav` | Latest recording saved when recording stops; subsequent sessions may overwrite it. |
 
 CSV files contain acoustic estimates, validity flags, baseline-relative differences, rolling averages, cumulative target time, and session target settings. The built-in logger samples the latest snapshot on Unity Update rather than guaranteeing every analysis frame. With the supplied settings, rows are buffered until recording stops. A crash may lose unflushed rows.
-
-The timestamps are processed-audio clocks, not wall-clock timestamps. The supplied implementation has a frame-advancement issue that can affect timing. See [known limitations](known-limitations.md) before analyzing session results.
 
 Copy files needed for your research to an approved storage location after each session. Do not use GitHub as a participant data repository. The supplied ignore rules exclude generated files; they do not protect data already tracked or manually uploaded.
 
