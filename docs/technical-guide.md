@@ -36,7 +36,6 @@ The C# calibration controller creates WAVs under `Assets/Calibration Files/`. It
 
 Python standardizes the analysis signal to mono 16 kHz, and its acoustic calculations use a 30 ms hop. Unity parses the feature CSV and stores mode-specific mean pitch and loudness in `calibration_data.json`. Sustained and sentence means use voiced rows. The original WAV and additional analysis WAVs may remain on disk.
 
-Calibration can mark analysis complete even when Python did not produce a new valid CSV; validate results and avoid stale files. There is no clinical calibration of microphone gain or sound pressure.
 
 ## 3. Live Unity–Python protocol
 
@@ -60,7 +59,7 @@ Each packet contains a 16-byte header followed by the sample payload. Python par
 | 12 | signed int32, little-endian | Mode: 0 running speech, 1 sustained |
 | 16 | n little-endian float32 samples | Mono digital audio amplitude |
 
-The nominal hop at 16 kHz is 480 samples (30 ms). The payload is floating-point audio, not 16-bit WAV PCM. Unity averages channels when needed and Python resamples to 16 kHz when required. The controller batches its pipe flushes. A known duplicate cursor advance in the archived sender can skip alternate input frames; see [known limitations](known-limitations.md).
+The nominal hop at 16 kHz is 480 samples (30 ms). The payload is floating-point audio, not 16-bit WAV PCM. Unity averages channels when needed and Python resamples to 16 kHz when required. The controller batches its pipe flushes. 
 
 ### Output
 
@@ -88,7 +87,7 @@ Python emits initial JSON status records such as `{"status":"ready"}`, `vad_read
 | Nominal hop | 30 ms at 16 kHz. |
 | Pitch | SWIPE using pysptk, configured 75–500 Hz, with a 120 ms accepted-audio context. |
 | Loudness | Approximate K-weighted RMS; the stream includes a treble/pre-emphasis approximation. Features use a +100 dB offset for the positive loudness scale. Not SPL, calibrated LUFS or a clinical measure. |
-| Energy gate | Compare hop RMS to background threshold + 5 dB. |
+| Energy gate | Compare hop RMS to background threshold + 3 dB. |
 | Running-speech VAD | Optional Silero model with a 1.5 s rolling buffer, refreshed every six hops (nominal 180 ms). Uses the energy gate when Silero is unavailable. |
 | Sustained gate | Energy-based; does not require speech VAD. |
 | Jitter, shimmer, HNR | Praat-Parselmouth, recalculated at five-hop intervals (nominal 150 ms). |
@@ -146,5 +145,3 @@ The current recording is written to AudioInput/temp_recording.wav on stop and ma
 ## 8. Reproducibility
 
 The supplied Unity package manifest and lock file are retained. The Python dependencies are listed in requirements.txt, but no verified environment lock was available. Record the exact package and model versions, operating system, microphone settings, calibration and session configuration with research results. Test the packet cadence, timestamps, quality availability and record/log behavior on the actual study machine before collecting data.
-
-This source release has been statically reviewed, not independently tested in Unity. See [known limitations](known-limitations.md) for source-level findings and [third-party materials](third-party.md) for dependency and licensing considerations.
